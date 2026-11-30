@@ -4,7 +4,7 @@ import json
 import random
 from datetime import datetime
 
-from ex4_redis_connection import r
+from redis_connection import r
 
 def main():
     if len(sys.argv) != 2:
