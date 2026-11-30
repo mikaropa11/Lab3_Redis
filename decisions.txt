@@ -1,0 +1,6 @@
+EX4:
+We created ex4_redis_connection.py to centralize the cluster connection, allowing the sensors to discover the cluster topology through a bootstrap node. Each ex4_iot_sensor.py instance publishes temperature updates 
+to its city's channel using Redis Pub/Sub. Redis automatically propagates these messages across the cluster nodes, so ex4_temp_dashboard.py only needs to subscribe to one reachable node using the pattern temp_updates:* 
+to receive updates from all cities. We chose this approach because it is simple, scalable and takes advantage of Redis Cluster's built-in Pub/Sub propagation without requiring subscriptions to every node.
+
+EX5:
